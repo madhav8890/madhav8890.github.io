@@ -15,6 +15,8 @@
     return p.length === 3 ? Number(p[2]) + ' ' + MONTHS[Number(p[1]) - 1] + ' ' + p[0] : '';
   }
   function safeUrl(u) { return /^(https?:|mailto:|assets\/|#)/.test(u || '') ? u : '#'; }
+  // links to other websites open in a new tab
+  function newTab(u) { return /^https?:/.test(u || '') ? ' target="_blank" rel="noopener"' : ''; }
 
   function tools(area) {
     return join(area.tools, function (t) {
@@ -42,7 +44,7 @@
       }),
       blog: join((posts || []).slice(0, show), function (p) {
         return '<article class="card post"><div class="tag"><time datetime="' + esc(String(p.date).slice(0, 10)) + '">' + esc(niceDate(p.date)) +
-          '</time> · ' + esc(p.minutes) + ' min read</div><h3><a href="' + esc(safeUrl(p.url)) + '" rel="noopener">' + esc(p.title) +
+          '</time> · ' + esc(p.minutes) + ' min read</div><h3><a href="' + esc(safeUrl(p.url)) + '"' + newTab(p.url) + '>' + esc(p.title) +
           '</a></h3><p>' + esc(p.summary) + '</p><div class="tags">' +
           join((p.tags || []).slice(0, 3), function (t) { return '<span>' + esc(t) + '</span>'; }) + '</div></article>';
       }),
@@ -50,11 +52,11 @@
         return '<div><time>' + esc(x.when) + '</time><b>' + esc(x.title) + '</b><p>' + esc(x.text) + '</p></div>';
       }),
       'contact-links': '<a class="btn primary" href="mailto:' + esc(C.email) + '">' + esc(C.contact.emailButton) + '</a>' +
-        join(C.links, function (l) { return '<a class="btn" href="' + esc(safeUrl(l.url)) + '" rel="noopener">' + esc(l.label) + '</a>'; })
+        join(C.links, function (l) { return '<a class="btn" href="' + esc(safeUrl(l.url)) + '"' + newTab(l.url) + '>' + esc(l.label) + '</a>'; })
     };
   }
 
-  var api = { esc: esc, get: get, blocks: blocks, tools: tools, safeUrl: safeUrl };
+  var api = { esc: esc, get: get, blocks: blocks, tools: tools, safeUrl: safeUrl, newTab: newTab };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.PORTFOLIO_RENDER = api;
 })(typeof window !== 'undefined' ? window : this);

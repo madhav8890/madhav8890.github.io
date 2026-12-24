@@ -23,9 +23,12 @@
     node.textContent = v == null ? '' : v;
   });
   var RN = window.PORTFOLIO_RENDER, POSTS = window.PORTFOLIO_POSTS || [];
-  $('resume').href = RN.safeUrl(C.resumeFile);
-  if (C.resumeFile.indexOf('assets/') !== 0) { $('resume').removeAttribute('download'); $('resume').rel = 'noopener'; }
-  $('blog-all').href = RN.safeUrl(C.blog.profileUrl);
+  [['resume', C.resumeFile], ['blog-all', C.blog.profileUrl]].forEach(function (p) {
+    var a = $(p[0]), outside = /^https?:/.test(p[1] || '');
+    a.href = RN.safeUrl(p[1]);
+    if (outside) { a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('download'); }
+    else { a.removeAttribute('target'); }
+  });
   var blocks = RN.blocks(C, POSTS);            // the same HTML that build.js writes into index.html
   Object.keys(blocks).forEach(function (k) {
     var box = $(k === 'blog' ? 'blog-list' : k);

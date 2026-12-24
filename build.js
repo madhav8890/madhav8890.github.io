@@ -136,8 +136,12 @@ function build(C, posts) {
     const v = R.get(C, key);
     return open + R.esc(v == null ? '' : v) + close;
   });
-  html = html.replace(/(<a\b[^>]*\bid="resume"[^>]*\bhref=")[^"]*(")/, (_, a, b) => a + R.esc(R.safeUrl(C.resumeFile)) + b);
-  html = html.replace(/(<a\b[^>]*\bid="blog-all"[^>]*\bhref=")[^"]*(")/, (_, a, b) => a + R.esc(R.safeUrl(C.blog.profileUrl)) + b);
+  const link = (id, url, extra) => {
+    html = html.replace(new RegExp('<a class="btn" id="' + id + '"[^>]*>'), () =>
+      '<a class="btn" id="' + id + '" href="' + R.esc(R.safeUrl(url)) + '"' + (R.newTab(url) || extra) + ' data-c="' + (id === 'resume' ? 'hero.resumeButton' : 'blog.allButton') + '">');
+  };
+  link('resume', C.resumeFile, ' download');      // a file in assets/ downloads; a web link opens in a new tab
+  link('blog-all', C.blog.profileUrl, '');
   fs.writeFileSync(file('index.html'), html);
   if (missing.length) console.warn('  Warning: these parts were not found in index.html: ' + missing.join(', '));
 
