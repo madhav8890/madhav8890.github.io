@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://madhav8890.github.io/sitemap.xml
